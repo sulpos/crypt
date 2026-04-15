@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理解臆想 - 互动与教育指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            /* 柔和的暖灰白背景 */
+            background: #f4f7f6;
+            color: #334155;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(74, 107, 82, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            /* 鼠尾草绿渐变，平静且治愈 */
+            background: linear-gradient(135deg, #7ba085 0%, #587d62 100%);
+            color: white;
+            padding: 45px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .crisis-banner {
+            /* 柔和的赤陶色替代刺眼的纯红色 */
+            background: #e08b6c;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .content {
+            padding: 40px 35px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #4a6b52;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eef2f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #fdfdfd;
+            border: 1px solid #eef2f0;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        /* 互动问答部分样式 */
+        .question-box {
+            background: #ffffff;
+            border-left: 4px solid #7ba085;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            border-top: 1px solid #f8faf9;
+            border-right: 1px solid #f8faf9;
+            border-bottom: 1px solid #f8faf9;
+        }
+
+        .btn-group {
+            margin-top: 18px;
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.25s ease;
+            background: #f0f4f2;
+            color: #597061;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #e2ebe5;
+        }
+
+        button.active-btn {
+            background: #6c8c74;
+            color: white;
+            box-shadow: 0 4px 10px rgba(108, 140, 116, 0.3);
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            background: #f4f7f5;
+            border-radius: 8px;
+            color: #3b5443;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* 场景选择器样式 */
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #d1d9d4;
+            font-size: 1em;
+            margin-bottom: 20px;
+            outline: none;
+            color: #475569;
+            background-color: #fcfcfc;
+            transition: border-color 0.2s;
+        }
+        
+        select:focus {
+            border-color: #7ba085;
+        }
+
+        .script-box {
+            background: #fdfaf6;
+            border: 1px dashed #d6bca2;
+            padding: 24px;
+            border-radius: 12px;
+            color: #8c6a49;
+            font-style: normal;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.8em; }
+            .content { padding: 25px 20px; }
+            .btn-group { flex-direction: column; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="crisis-banner">
+        如果您或您的亲友感到极度痛苦或有伤害自己的想法，请立即寻求专业帮助。请拨打当地急救电话或前往最近的医院。
+    </div>
+
+    <div class="header">
+        <h1>理解与应对臆想</h1>
+        <p>一个帮助您区分现实、自我测试并与亲友沟通的温暖指南</p>
+    </div>
+
+    <div class="content">
+        <!-- 第一部分：什么是臆想 -->
+        <div class="section">
+            <h2 class="section-title">🌿 什么是臆想？</h2>
+            <div class="card">
+                <p><strong>臆想 (Delusion)</strong> 是一种大脑在压力或生病状态下产生的、与现实不符的坚固信念。即使有确凿的反面证据，或者周围信任的人都指出其不合理性，经历者依然会感觉它无比真实。</p>
+                <br>
+                <p><strong>常见表现：</strong></p>
+                <ul>
+                    <li>感觉别人能听到自己的想法（思维被广播）。</li>
+                    <li>坚信自己被跟踪、被监视或被针对（被害臆想）。</li>
+                    <li>认为自己拥有特殊的超能力或身份（夸大臆想）。</li>
+                </ul>
+                <br>
+                <p style="color: #6c8c74; font-size: 0.9em;"><em>请记住：经历臆想并不代表一个人“疯了”或“不够坚强”，这仅仅是大脑在处理信息时出现了暂时的医疗状况。</em></p>
+            </div>
+        </div>
+
+        <!-- 第二部分：现实检验工具（互动） -->
+        <div class="section">
+            <h2 class="section-title">🔍 现实检验工具 (互动自测)</h2>
+            <p style="margin-bottom: 20px; color: #64748b;">当您感到困惑，不确定某个想法是否真实时，请深呼吸，并尝试回答以下问题：</p>
+
+            <div class="question-box">
+                <p><strong>1. 这个想法是最近突然出现，或者在您压力大、没睡好时变得非常强烈的吗？</strong></p>
+                <div class="btn-group">
+                    <button onclick="showFeedback('q1', true, this)">是的</button>
+                    <button onclick="showFeedback('q1', false, this)">不是，一直都有</button>
+                </div>
+                <div id="q1-feedback" class="feedback">
+                    💡 <strong>温柔提示：</strong> 突然出现的强烈观念（尤其是伴随压力或失眠时）往往是大脑处于疲惫状态的求救信号。请尝试记录下这个想法，先好好休息一下，暂时不要采取任何冲动的行动。
+                </div>
+            </div>
+
+            <div class="question-box">
+                <p><strong>2. 比如“别人能听到我的想法”——您能找到确凿的物理证据来证明这一点吗？</strong></p>
+                <div class="btn-group">
+                    <button onclick="showFeedback('q2', true, this)">能，我感觉到了</button>
+                    <button onclick="showFeedback('q2', false, this)">不能，没有实际证据</button>
+                </div>
+                <div id="q2-feedback" class="feedback">
+                    💡 <strong>测试方法：</strong> 科学上，人类的大脑无法像无线电一样广播想法。如果您怀疑别人能听到，可以尝试在心里默念一个特定的数字或一句话，然后直接询问您最信任的人：“你刚才听到我说什么了吗？” 他们的真实反馈可以作为您锚定现实的参考。
+                </div>
+            </div>
+
+            <div class="question-box">
+                <p><strong>3. 您信任的家人或朋友，对这件事的看法与您完全不同吗？</strong></p>
+                <div class="btn-group">
+                    <button onclick="showFeedback('q3', true, this)">是的，他们觉得不可能</button>
+                    <button onclick="showFeedback('q3', false, this)">我不确定/没问过</button>
+                </div>
+                <div id="q3-feedback" class="feedback">
+                    💡 <strong>重要提醒：</strong> 当我们的大脑欺骗我们时，旁观者的视角尤为重要。如果所有爱您、关心您的人都说这不可能发生，这通常意味着我们需要寻求专业医生的帮助，来检查我们的大脑是不是“感冒”了。
+                </div>
+            </div>
+        </div>
+
+        <!-- 第三部分：如何告诉亲友（互动） -->
+        <div class="section">
+            <h2 class="section-title">💬 迈出沟通的第一步</h2>
+            <p style="margin-bottom: 15px; color: #64748b;">把这些想法说出来需要很大的勇气。选择您想要沟通的对象，获取一些建议的对话开头：</p>
+            
+            <select id="scenario-selector" onchange="changeScenario()">
+                <option value="">-- 请选择您想倾诉的对象 --</option>
+                <option value="partner">伴侣 / 配偶</option>
+                <option value="parent">父母 / 长辈</option>
+                <option value="friend">好朋友</option>
+                <option value="doctor">医生 / 心理咨询师</option>
+            </select>
+
+            <div id="script-container" class="script-box" style="display: none;">
+                <!-- 脚本内容将由 JS 填充 -->
+            </div>
+        </div>
+
+        <!-- 第四部分：寻求帮助 -->
+        <div class="section">
+            <h2 class="section-title">🏥 寻求专业支持</h2>
+            <div class="card">
+                <p>如果您或您的朋友正在经历这些困扰，<strong>请记住这是一种可治疗的医疗状况，就像感冒发烧一样，是可以通过药物和干预改善的。</strong></p>
+                <br>
+                <p><strong>行动建议：</strong></p>
+                <ol style="margin-left: 20px; color: #475569;">
+                    <li>预约精神心理科医生，进行全面的精神状态评估。</li>
+                    <li>向医生诚实地描述那些“令人害怕或困惑的想法”。</li>
+                    <li>在治疗期间，尽量保持规律的睡眠（睡眠不足会加重臆想症状）。</li>
+                    <li>不要因为这些想法而感到自责，接纳自己生病的事实是康复的第一步。</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showFeedback(questionId, isYes, btnElement) {
+        let siblings = btnElement.parentElement.children;
+        for(let i=0; i<siblings.length; i++) {
+            siblings[i].classList.remove('active-btn');
+        }
+        btnElement.classList.add('active-btn');
+
+        let feedbackEl = document.getElementById(questionId + '-feedback');
+        feedbackEl.style.display = 'block';
+    }
+
+    const scripts = {
+        partner: "「我最近大脑里出现了一些让我非常害怕和困惑的想法。有时我分不清它们是不是真的（比如我觉得……）。这让我很痛苦，我需要你的支持，陪我一起去看看医生好吗？」",
+        parent: "「爸/妈，我最近的精神状态不太好，经常有些无法控制的奇怪念头，让我感觉很累。我想这可能是心理或神经方面生病了，希望能得到你们的理解，陪我去看一下精神科医生。」",
+        friend: "「我最近状态不太好，脑子里总是冒出一些不太符合现实的想法。我知道这听起来可能有点奇怪，但我信任你，所以想告诉你。如果你发现我说了奇怪的话，请温和地提醒我那不是真的。」",
+        doctor: "「医生，我最近经历了一些强烈的信念，比如认为（描述具体想法，如：别人能听到我的心声）。虽然有时候我觉得很真实，但它严重影响了我的生活让我很痛苦，我想知道这是不是臆想症状，应该怎么治疗？」"
+    };
+
+    function changeScenario() {
+        const selector = document.getElementById('scenario-selector');
+        const container = document.getElementById('script-container');
+        const selectedValue = selector.value;
+
+        if (selectedValue && scripts[selectedValue]) {
+            container.innerHTML = "<strong>建议的对话参考：</strong><br><br>" + scripts[selectedValue];
+            container.style.display = 'block';
+        } else {
+            container.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
